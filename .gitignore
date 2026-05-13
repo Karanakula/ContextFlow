@@ -42,3 +42,8 @@ wheels/
 htmlcov/
 .tox/
 .nox/
+
+# Local DBs
+*.db
+*.sqlite
+*.sqlite3
