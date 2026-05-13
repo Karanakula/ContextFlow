@@ -45,8 +45,29 @@ class RagRetriever:
             )
         await self._index.upsert(records)
 
+    async def delete_note_vectors(self, note_id: str) -> None:
+        """Remove vectors for a deleted note."""
 
-async def _placeholder() -> Any:
-    """Reserve symbol for forthcoming retrieve()."""
+        await self._index.delete_note(note_id)
 
-    return None
+    async def retrieve(
+        self,
+        query: str,
+        user_id: str,
+        top_k: int = 5,
+    ) -> list[dict[str, Any]]:
+        """Return scored chunks with citations."""
+
+        vector = await self._embedder.embed_query(query)
+        hits = await self._index.query(vector, top_k=top_k, metadata_filter={"user_id": user_id})
+        results: list[dict[str, Any]] = []
+        for hit in hits:
+            results.append(
+                {
+                    "note_id": hit.metadata.get("note_id"),
+                    "chunk_index": hit.metadata.get("chunk_index"),
+                    "text": hit.text,
+                    "score": hit.score,
+                },
+            )
+        return results
