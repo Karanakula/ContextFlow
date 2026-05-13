@@ -35,3 +35,14 @@ Body: {body}
 
 Respond using structured JSON matching the schema.
 """
+
+MEETING_EXTRACT = """Extract scheduling entities from the user's natural-language request.
+
+Rules:
+- attendees must be people names if explicit else infer placeholders like Team Member if ambiguous.
+- duration_minutes default 30.
+- topic should summarize meeting intent briefly.
+
+User message:
+{text}
+"""
