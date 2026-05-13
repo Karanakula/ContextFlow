@@ -61,3 +61,11 @@ npm run dev
 - MCP servers run as separate stdio processes; the orchestrator uses in-process adapters so workflows run without spawning servers.
 
 For offline demos without OpenAI, leave `OPENAI_API_KEY` unset: the backend uses deterministic mocks from `app.utils.mocks` (responses are synthetic but structured).
+
+## Adding a new agent
+
+1. Implement agent logic under `backend/app/agents/<name>.py` (async functions, structured outputs where applicable).
+2. Register prompts in `backend/app/agents/prompts.py`.
+3. Extend `OrchestratorState` / graph in `backend/app/agents/orchestrator.py`: add a node, edges from `route`, and telemetry wrapping.
+4. Map the new intent in `classify_intent` and the conditional router.
+5. Expose workflow creation through `WorkflowService` if new parameters are required.
