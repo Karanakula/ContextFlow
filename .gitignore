@@ -13,3 +13,8 @@ Thumbs.db
 *.pem
 *.key
 *.crt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
