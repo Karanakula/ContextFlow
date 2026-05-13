@@ -10,3 +10,8 @@ All notable changes to CortexFlow are documented here.
 - MCP-compliant calendar, email, and notes servers.
 - Pinecone RAG with in-memory fallback.
 - WebSocket telemetry stream + real-time dashboard.
+
+## [Unreleased]
+
+### Changed
+- Trimmed Docker build context with .dockerignore on both services.
