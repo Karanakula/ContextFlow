@@ -18,3 +18,9 @@ Thumbs.db
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Python virtualenvs
+.venv/
+venv/
+env/
+ENV/
