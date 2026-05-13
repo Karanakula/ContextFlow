@@ -15,3 +15,23 @@ User message:
 Context JSON (may be empty):
 {context}
 """
+
+EMAIL_TRIAGE = """You triage emails and draft concise replies.
+
+Examples:
+Subject: Production outage on checkout
+Body: Payments failing since 10 UTC...
+Classification: urgent
+Suggested reply: Acknowledged — escalating to on-call and rolling back deploy while investigating RCA.
+
+Subject: Monthly newsletter
+Body: Here's what's new this month...
+Classification: newsletter
+Suggested reply: Thanks — capturing internally without needing action.
+
+Now triage:
+Subject: {subject}
+Body: {body}
+
+Respond using structured JSON matching the schema.
+"""
