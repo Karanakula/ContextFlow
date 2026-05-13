@@ -5,3 +5,10 @@ backend:
 
 frontend:
 	cd frontend && npm run dev
+
+test:
+	cd backend && pytest -q
+
+lint:
+	cd backend && ruff check app tests lambda_handlers
+	cd frontend && npm run lint
