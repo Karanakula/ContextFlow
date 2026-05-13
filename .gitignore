@@ -32,3 +32,13 @@ dist/
 *.egg
 .eggs/
 wheels/
+
+# Python test/lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
