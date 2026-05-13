@@ -34,3 +34,14 @@ docker compose up --build
 ```
 
 Open **http://localhost:5173** for the dashboard and **http://localhost:8000/docs** for Swagger.
+
+### Local without Docker
+
+**Backend**
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
