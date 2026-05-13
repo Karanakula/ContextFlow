@@ -69,3 +69,10 @@ For offline demos without OpenAI, leave `OPENAI_API_KEY` unset: the backend uses
 3. Extend `OrchestratorState` / graph in `backend/app/agents/orchestrator.py`: add a node, edges from `route`, and telemetry wrapping.
 4. Map the new intent in `classify_intent` and the conditional router.
 5. Expose workflow creation through `WorkflowService` if new parameters are required.
+
+## Adding a new MCP tool server
+
+1. Create `backend/app/mcp/<domain>_server.py` using the MCP Python SDK (`Server`, tools/resources/prompts handlers).
+2. Add `if __name__ == "__main__"` with the stdio loop so `python -m app.mcp.<module>` works.
+3. Register tools with `@server.tool()` / resources / prompts.
+4. Wire tool calls from agents via shared service functions (keep orchestration independent of transport).
