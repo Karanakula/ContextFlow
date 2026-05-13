@@ -116,3 +116,9 @@ npm run build
 ## License
 
 Proprietary — CortexFlow reference implementation.
+
+## Troubleshooting
+
+- `uvicorn` cannot bind to port 8000 → another process holds the port; export `API_PORT=8001` and re-run.
+- WebSocket reports `closed` in the UI → confirm `VITE_WS_URL` resolves and CORS allows the dashboard origin.
+- Pinecone errors at startup → unset `PINECONE_API_KEY` to fall back to the in-memory index for local dev.
