@@ -13,3 +13,16 @@ React Dashboard <--REST/WS--> FastAPI <--LangGraph--> Agents (email/scheduler/no
 ```
 
 Data flows: user actions hit REST endpoints → services persist state → orchestrator runs LangGraph nodes → each node emits telemetry → WebSocket clients receive live traces; notes embed into the vector store for RAG search.
+
+## Setup
+
+1. Clone the repository and enter the project root.
+2. Copy environment templates:
+
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+3. Fill `OPENAI_API_KEY` in `.env` (compose loads the root `.env`).
