@@ -94,3 +94,21 @@ Interactive docs: **http://localhost:8000/docs** (Swagger UI).
 | POST | `/api/notes/search` | RAG search |
 | GET | `/api/telemetry` | Rolling metrics |
 | WS | `/ws` | Real-time telemetry stream |
+
+## Testing
+
+```bash
+cd backend
+pip install -r requirements.txt
+pytest -q
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm install
+npm run lint
+npx tsc --noEmit
+npm run build
+```
