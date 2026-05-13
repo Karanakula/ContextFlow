@@ -112,3 +112,7 @@ npm run lint
 npx tsc --noEmit
 npm run build
 ```
+
+## License
+
+Proprietary — CortexFlow reference implementation.
