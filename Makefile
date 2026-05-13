@@ -12,3 +12,9 @@ test:
 lint:
 	cd backend && ruff check app tests lambda_handlers
 	cd frontend && npm run lint
+
+up:
+	docker compose up --build
+
+down:
+	docker compose down
