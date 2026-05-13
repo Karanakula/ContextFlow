@@ -64,3 +64,19 @@ frontend/build/
 frontend/.vite/
 frontend/coverage/
 *.tsbuildinfo
+
+# Docker / volumes
+docker-data/
+*.tar
+*.tgz
+
+# Logs
+logs/
+*.log
+
+# Misc
+.tmp/
+tmp/
+*.bak
+*.orig
+*.rej
