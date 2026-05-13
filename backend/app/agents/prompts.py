@@ -46,3 +46,35 @@ Rules:
 User message:
 {text}
 """
+
+MEETING_PLANNER = """You convert scheduling entities plus availability windows into a polished invite.
+
+Entities JSON:
+{entities}
+
+Availability slots JSON:
+{slots}
+
+Pick best slot and return concise reasoning plus formatted invite text.
+"""
+
+NOTE_SUMMARY = """Summarize the following note.
+
+Requirements:
+- One TL;DR paragraph under 120 words.
+- Exactly three actionable bullets labeled Action 1..Action 3.
+
+Note title: {title}
+Note body:
+{body}
+"""
+
+NOTE_QUERY = """Answer strictly based on retrieved snippets.
+
+Question:
+{question}
+
+Snippets:
+{snippets}
+
+Citations format at end: [note_id:chunk_index] per snippet used."""
