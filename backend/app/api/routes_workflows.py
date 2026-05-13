@@ -32,6 +32,18 @@ async def create_workflow(
     return {"workflow_id": wf.id, "status": wf.status}
 
 
+@router.get("")
+async def list_workflows(
+    repo: Annotated[Repository[Workflow], Depends(get_workflow_repository)],
+    limit: int = 20,
+) -> list[dict[str, Any]]:
+    """Return recent workflows."""
+
+    rows = await repo.query()
+    slim = rows[:limit]
+    return [wf.model_dump(mode="json") for wf in slim]
+
+
 @router.get("/{workflow_id}")
 async def get_workflow(
     workflow_id: str,
