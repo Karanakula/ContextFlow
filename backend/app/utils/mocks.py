@@ -15,3 +15,16 @@ def fake_embeddings(texts: list[str]) -> list[list[float]]:
         vec = [(digest[i % len(digest)] / 255.0) * 2 - 1.0 for i in range(dim)]
         out.append(vec)
     return out
+
+
+def heuristic_intent(text: str) -> str:
+    """Keyword-driven intent guess without an LLM."""
+
+    lowered = text.lower()
+    if "schedule" in lowered or "meeting" in lowered or "calendar" in lowered:
+        return "schedule_meeting"
+    if "summarize" in lowered or "notes" in lowered or "tldr" in lowered:
+        return "summarize_notes"
+    if "email" in lowered or "inbox" in lowered or "reply" in lowered:
+        return "email_triage"
+    return "unknown"
