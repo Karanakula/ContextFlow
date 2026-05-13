@@ -59,3 +59,5 @@ npm run dev
 - Omit `PINECONE_API_KEY`: RAG uses an **in-memory cosine similarity store** (still uses OpenAI embeddings when the key is present).
 - Keep `STORAGE_BACKEND=sqlite` and the default `SQLITE_PATH`: no DynamoDB required.
 - MCP servers run as separate stdio processes; the orchestrator uses in-process adapters so workflows run without spawning servers.
+
+For offline demos without OpenAI, leave `OPENAI_API_KEY` unset: the backend uses deterministic mocks from `app.utils.mocks` (responses are synthetic but structured).
