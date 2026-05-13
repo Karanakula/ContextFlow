@@ -1,9 +1,12 @@
-# OS
+# OS / Editor
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
-
-# Editors
 .idea/
 .vscode/
+
+# Env / Secrets
+.env
+.env.local
+.env.*.local
