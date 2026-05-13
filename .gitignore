@@ -47,3 +47,13 @@ htmlcov/
 *.db
 *.sqlite
 *.sqlite3
+
+# Node / Frontend
+node_modules/
+.pnp
+.pnp.js
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
