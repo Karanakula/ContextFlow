@@ -76,3 +76,21 @@ For offline demos without OpenAI, leave `OPENAI_API_KEY` unset: the backend uses
 2. Add `if __name__ == "__main__"` with the stdio loop so `python -m app.mcp.<module>` works.
 3. Register tools with `@server.tool()` / resources / prompts.
 4. Wire tool calls from agents via shared service functions (keep orchestration independent of transport).
+
+## API reference
+
+Interactive docs: **http://localhost:8000/docs** (Swagger UI).
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/workflows` | Create and run workflow |
+| GET | `/api/workflows` | List recent workflows |
+| GET | `/api/workflows/{id}` | Workflow detail + trace |
+| GET | `/api/notes` | List notes |
+| POST | `/api/notes` | Create note (embed async) |
+| GET | `/api/notes/{id}` | Get note |
+| PUT | `/api/notes/{id}` | Update note |
+| DELETE | `/api/notes/{id}` | Delete note + vectors |
+| POST | `/api/notes/search` | RAG search |
+| GET | `/api/telemetry` | Rolling metrics |
+| WS | `/ws` | Real-time telemetry stream |
