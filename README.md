@@ -26,3 +26,11 @@ cp frontend/.env.example frontend/.env
 ```
 
 3. Fill `OPENAI_API_KEY` in `.env` (compose loads the root `.env`).
+
+4. Start everything with Docker:
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:5173** for the dashboard and **http://localhost:8000/docs** for Swagger.
