@@ -14,3 +14,5 @@ langgraph==0.2.59
 pinecone-client==5.0.1
 numpy==1.26.4
 mcp==1.2.0
+boto3==1.36.1
+aioboto3==13.4.0
