@@ -12,3 +12,4 @@ langchain-core==0.3.34
 langchain-openai==0.3.1
 langgraph==0.2.59
 pinecone-client==5.0.1
+numpy==1.26.4
